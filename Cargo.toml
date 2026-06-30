@@ -1,0 +1,30 @@
+[package]
+name = "quoridor-movegen"
+version = "0.1.0"
+edition = "2021"
+description = "Fastest-possible 2-player standard Quoridor move generator (std-only, u128 bitboards, perft-anchored)."
+license = "MIT"
+repository = "https://github.com/Plaaasma/quoridor-movegen"
+keywords = ["quoridor", "movegen", "bitboard", "perft", "board-game"]
+categories = ["games", "algorithms"]
+readme = "README.md"
+
+# No external dependencies. std only.
+[dependencies]
+
+[lib]
+name = "quoridor"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"
+
+# Tuned for raw speed. panic=abort removes unwinding tables from the hot
+# get_unchecked/index sites. Cargo automatically rebuilds the test/bench
+# harness with panic=unwind, so `cargo test --release` still works.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"

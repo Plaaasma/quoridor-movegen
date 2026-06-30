@@ -1,0 +1,5 @@
+# Build for the host CPU to unlock BMI/POPCNT/TZCNT for cell extraction.
+# If `target-cpu=native` ever fails on a given host, delete this file (or the
+# rustflags line) to fall back to the portable baseline.
+[build]
+rustflags = ["-C", "target-cpu=native"]
